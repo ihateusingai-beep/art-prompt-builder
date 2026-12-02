@@ -773,6 +773,9 @@
       <button onclick="copyPrompt()" id="copyBtn" class="mt-3 w-full bg-stone-900 text-white font-extrabold py-3 rounded-2xl">
         <i class="fa-solid fa-copy mr-2"></i>複製提詞
       </button>
+      <button type="button" id="btnResetNext" onclick="fullResetForNextStudent()" class="mt-2 w-full bg-amber-100 text-amber-900 font-extrabold py-3 rounded-2xl border-2 border-amber-300 no-print">
+        🔄 重設 · 下一位
+      </button>
 
       <!-- Image generation section (sprint v1.2.3, feature E) -->
       <div id="imageGenSection" class="hidden mt-3 border-t-2 border-orange-100 pt-3">
@@ -961,14 +964,14 @@ const data = {
     { id:'wish', zh:'許願', zhCn:'许愿', en:'making a gentle wish under the moon', img:'img/act-wish.jpg' }
   ],
   style: [
-    { id:'cartoon', zh:'😊 可愛卡通', zhCn:'😊 可爱卡通', en:'simple cute cartoon, big faces, thick outlines, easy to understand', img:'img/style-cartoon.jpg' },
-    { id:'picturebook', zh:'🎨 圖畫書', zhCn:'🎨 图画书', en:'children picture-book watercolor, soft and warm', img:'img/style-picturebook.jpg' },
-    { id:'paper', zh:'✂️ 剪紙畫', zhCn:'✂️ 剪纸画', en:'Chinese paper-cut art, flat colorful shapes, simple patterns', img:'img/style-paper.jpg' },
-    { id:'night', zh:'🌙 夜空', zhCn:'🌙 夜空', en:'gentle night scene, glowing lights, not scary', img:'img/style-night.jpg' },
-    { id:'simple', zh:'✏️ 簡筆畫', zhCn:'✏️ 简笔画', en:'simple line drawing for kids, clear shapes, minimal detail', img:'img/style-cartoon.jpg' },
-    { id:'softnight', zh:'🌌 溫柔夜景', zhCn:'🌌 温柔夜景', en:'soft gentle night watercolor, warm glow, calm and safe', img:'img/style-night.jpg' },
-    { id:'clay', zh:'黏土風', zhCn:'粘土风', en:'soft claymation style, rounded cute shapes', img:'img/style-clay.jpg' },
-    { id:'pastel', zh:'粉彩筆', zhCn:'粉彩笔', en:'oil pastel kids art, soft colorful strokes', img:'img/style-pastel.jpg' }
+    { id:'cartoon', zh:'😊 可愛卡通', zhCn:'😊 可爱卡通', en:'simple cute cartoon, big faces, thick outlines, easy to understand', zhLong:'簡單可愛卡通，大臉，粗線條，容易睇', zhCnLong:'简单可爱卡通，大脸，粗线条，容易看', img:'img/style-cartoon.jpg' },
+    { id:'picturebook', zh:'🎨 圖畫書', zhCn:'🎨 图画书', en:'children picture-book watercolor, soft and warm', zhLong:'兒童圖畫書水彩，柔和溫暖', zhCnLong:'儿童图画书水彩，柔和温暖', img:'img/style-picturebook.jpg' },
+    { id:'paper', zh:'✂️ 剪紙畫', zhCn:'✂️ 剪纸画', en:'Chinese paper-cut art, flat colorful shapes, simple patterns', zhLong:'中國剪紙藝術，平面彩色形狀，簡單圖案', zhCnLong:'中国剪纸艺术，平面彩色形状，简单图案', img:'img/style-paper.jpg' },
+    { id:'night', zh:'🌙 夜空', zhCn:'🌙 夜空', en:'gentle night scene, glowing lights, not scary', zhLong:'溫柔夜景，燈光柔和發光，唔恐怖', zhCnLong:'温柔夜景，灯光柔和发光，不恐怖', img:'img/style-night.jpg' },
+    { id:'simple', zh:'✏️ 簡筆畫', zhCn:'✏️ 简笔画', en:'simple line drawing for kids, clear shapes, minimal detail', zhLong:'小朋友簡筆畫，形狀清楚，細節少', zhCnLong:'小朋友简笔画，形状清楚，细节少', img:'img/style-cartoon.jpg' },
+    { id:'softnight', zh:'🌌 溫柔夜景', zhCn:'🌌 温柔夜景', en:'soft gentle night watercolor, warm glow, calm and safe', zhLong:'溫柔夜景水彩，暖光，平靜安全', zhCnLong:'温柔夜景水彩，暖光，平静安全', img:'img/style-night.jpg' },
+    { id:'clay', zh:'黏土風', zhCn:'粘土风', en:'soft claymation style, rounded cute shapes', zhLong:'軟黏土定格動畫風，圓潤可愛形狀', zhCnLong:'软黏土定格动画风，圆润可爱形状', img:'img/style-clay.jpg' },
+    { id:'pastel', zh:'粉彩筆', zhCn:'粉彩笔', en:'oil pastel kids art, soft colorful strokes', zhLong:'兒童油粉彩，柔和彩色筆觸', zhCnLong:'儿童油粉彩，柔和彩色笔触', img:'img/style-pastel.jpg' }
   ],
   color: [
     { id:'gold', zh:'🌝 金黃（月亮）', zhCn:'🌝 金黄（月亮）', en:'golden yellow moon, warm amber light', css:'linear-gradient(135deg,#f59e0b,#fde68a)', img:'img/color-gold.jpg' },
@@ -1017,14 +1020,14 @@ const christmasData = {
     { id:'hotcocoa', zh:'飲熱可可', zhCn:'喝热可可', en:'drinking warm hot cocoa with marshmallows', img:'img/christmas/act-hotcocoa.jpg' }
   ],
   style: [
-    { id:'nordic', zh:'❄ 北歐童話風', zhCn:'❄ 北欧童话风', en:'Nordic fairy tale illustration, soft palette, whimsical', img:'img/christmas/style-nordic.jpg' },
-    { id:'cartoon', zh:'🎀 可愛卡通', zhCn:'🎀 可爱卡通', en:'cute kawaii Christmas cartoon, big faces, simple', img:'img/christmas/style-cartoon.jpg' },
-    { id:'watercolor', zh:'🎨 復古水彩', zhCn:'🎨 复古水彩', en:'vintage watercolor Christmas art, warm and nostalgic', img:'img/christmas/style-watercolor.jpg' },
-    { id:'realistic', zh:'❄ 雪景寫實', zhCn:'❄ 雪景写实', en:'realistic snowy Christmas scene, cinematic, warm lights', img:'img/christmas/style-realistic.jpg' },
-    { id:'papercut', zh:'✂️ 剪紙風', zhCn:'✂️ 剪纸风', en:'Christmas paper cut folk art, flat colorful shapes', img:'img/christmas/style-papercut.jpg' },
-    { id:'cozy', zh:'🏠 溫暖夜景', zhCn:'🏠 温暖夜景', en:'warm cozy Christmas night scene, fireplace glow', img:'img/christmas/style-cozy.jpg' },
-    { id:'felt', zh:'不織布風', zhCn:'不织布风', en:'felt craft Christmas style, soft fabric look', img:'img/christmas/style-felt.jpg' },
-    { id:'sticker', zh:'貼紙風', zhCn:'贴纸风', en:'cute sticker sheet Christmas art, bold simple shapes', img:'img/christmas/style-sticker.jpg' }
+    { id:'nordic', zh:'❄ 北歐童話風', zhCn:'❄ 北欧童话风', en:'Nordic fairy tale illustration, soft palette, whimsical', zhLong:'北歐童話插畫，柔和色調，奇幻溫暖', zhCnLong:'北欧童话插画，柔和色调，奇幻温暖', img:'img/christmas/style-nordic.jpg' },
+    { id:'cartoon', zh:'🎀 可愛卡通', zhCn:'🎀 可爱卡通', en:'cute kawaii Christmas cartoon, big faces, simple', zhLong:'簡單可愛卡通，大臉，粗線條，容易睇', zhCnLong:'简单可爱卡通，大脸，粗线条，容易看', img:'img/christmas/style-cartoon.jpg' },
+    { id:'watercolor', zh:'🎨 復古水彩', zhCn:'🎨 复古水彩', en:'vintage watercolor Christmas art, warm and nostalgic', zhLong:'復古水彩聖誕／節慶畫，溫暖懷舊', zhCnLong:'复古水彩圣诞／节庆画，温暖怀旧', img:'img/christmas/style-watercolor.jpg' },
+    { id:'realistic', zh:'❄ 雪景寫實', zhCn:'❄ 雪景写实', en:'realistic snowy Christmas scene, cinematic, warm lights', zhLong:'寫實雪景，電影感，溫暖燈光', zhCnLong:'写实雪景，电影感，温暖灯光', img:'img/christmas/style-realistic.jpg' },
+    { id:'papercut', zh:'✂️ 剪紙風', zhCn:'✂️ 剪纸风', en:'Christmas paper cut folk art, flat colorful shapes', zhLong:'剪紙民俗風，平面彩色形狀', zhCnLong:'剪纸民俗风，平面彩色形状', img:'img/christmas/style-papercut.jpg' },
+    { id:'cozy', zh:'🏠 溫暖夜景', zhCn:'🏠 温暖夜景', en:'warm cozy Christmas night scene, fireplace glow', zhLong:'溫暖舒適夜景，爐火柔光', zhCnLong:'温暖舒适夜景，炉火柔光', img:'img/christmas/style-cozy.jpg' },
+    { id:'felt', zh:'不織布風', zhCn:'不织布风', en:'felt craft Christmas style, soft fabric look', zhLong:'不織布手作質感，柔軟布料感', zhCnLong:'不织布手作质感，柔软布料感', img:'img/christmas/style-felt.jpg' },
+    { id:'sticker', zh:'貼紙風', zhCn:'贴纸风', en:'cute sticker sheet Christmas art, bold simple shapes', zhLong:'可愛貼紙風，粗邊簡單形狀', zhCnLong:'可爱贴纸风，粗边简单形状', img:'img/christmas/style-sticker.jpg' }
   ],
   color: [
     { id:'red', zh:'🎅 紅色（聖誕）', zhCn:'🎅 红色（圣诞）', en:'bright festive Christmas red, holly berry red', css:'linear-gradient(135deg,#dc2626,#fbbf24)' },
@@ -1053,8 +1056,10 @@ const springFestivalData = {
     { id:'dragon', zh:'小龍', zhCn:'小龙', en:'a cute friendly Chinese dragon character', img:'img/spring-festival/who-dragon.jpg' },
     { id:'ox', zh:'牛牛', zhCn:'牛牛', en:'a cute ox mascot for new year', img:'img/spring-festival/who-ox.jpg' },
     { id:'baby', zh:'寶寶', zhCn:'宝宝', en:'a cheerful toddler in red new year clothes', img:'img/spring-festival/who-baby.jpg' },
-    { id:'friend', zh:'好朋友', zhCn:'好朋友', en:'two happy best friends in festive clothes', img:'img/spring-festival/who-friend.jpg' }
-  ],
+    { id:'friend', zh:'好朋友', zhCn:'好朋友', en:'two happy best friends in festive clothes', img:'img/spring-festival/who-friend.jpg' },
+    { id:'me', zh:'我自己', zhCn:'我自己', en:'myself as a student character in festive clothes', img:'img/spring-festival/who-me.jpg' },
+    { id:'teacher', zh:'老師', zhCn:'老师', en:'a kind smiling teacher', img:'img/spring-festival/who-teacher.jpg' }
+  ], // MARKER: NY-WHO-ME-TEACHER-N3
   act: [
     { id:'redpacket', zh:'拎紅包', zhCn:'拿红包', en:'holding bright red envelopes with gold patterns', img:'img/spring-festival/act-redpacket.jpg' },
     { id:'couplet', zh:'貼揮春', zhCn:'贴春联', en:'pasting red Chinese New Year couplets on a door', img:'img/spring-festival/act-couplet.jpg' },
@@ -1066,17 +1071,19 @@ const springFestivalData = {
     { id:'lantern', zh:'拎燈籠', zhCn:'提灯笼', en:'holding bright red festival lanterns', img:'img/spring-festival/act-lantern.jpg' },
     { id:'dumpling', zh:'食餃子', zhCn:'吃饺子', en:'happily eating dumplings together', img:'img/spring-festival/act-dumpling.jpg' },
     { id:'market', zh:'行年宵', zhCn:'逛年宵', en:'walking through a festive new year market', img:'img/spring-festival/act-market.jpg' },
-    { id:'photo', zh:'影全家福', zhCn:'拍全家福', en:'taking a warm family new year photo', img:'img/spring-festival/act-photo.jpg' }
-  ],
+    { id:'photo', zh:'影全家福', zhCn:'拍全家福', en:'taking a warm family new year photo', img:'img/spring-festival/act-photo.jpg' }, // MARKER: NY-ACT-PHOTO-NOTEXT
+    { id:'newclothes', zh:'穿新衣', zhCn:'穿新衣', en:'wearing brand-new festive clothes for New Year', img:'img/spring-festival/act-newclothes.jpg' },
+    { id:'cleaning', zh:'大掃除', zhCn:'大扫除', en:'doing cheerful New Year spring cleaning at home', img:'img/spring-festival/act-cleaning.jpg' }
+  ], // MARKER: NY-ACT-NEWCLOTHES-CLEAN-N4
   style: [
-    { id:'ink', zh:'中國水墨', zhCn:'中国水墨', en:'Chinese ink wash painting, soft brush strokes', img:'img/spring-festival/style-ink.jpg' },
-    { id:'papercut', zh:'紅金剪紙', zhCn:'红金剪纸', en:'red and gold Chinese paper-cut folk art, flat shapes', img:'img/spring-festival/style-papercut.jpg' },
-    { id:'gongbi', zh:'國畫工筆', zhCn:'国画工笔', en:'fine Chinese gongbi painting, detailed elegant lines', img:'img/spring-festival/style-gongbi.jpg' },
-    { id:'cartoon', zh:'卡通可愛', zhCn:'卡通可爱', en:'cute kawaii cartoon, big faces, simple shapes', img:'img/spring-festival/style-cartoon.jpg' },
-    { id:'traditional', zh:'傳統年畫', zhCn:'传统年画', en:'traditional Chinese New Year nianhua poster style', img:'img/spring-festival/style-traditional.jpg' },
-    { id:'modern', zh:'現代插畫', zhCn:'现代插画', en:'modern festive illustration, clean bright colors', img:'img/spring-festival/style-modern.jpg' },
-    { id:'lanternart', zh:'花燈風', zhCn:'花灯风', en:'glowing lantern festival art, warm red gold light', img:'img/spring-festival/style-lanternart.jpg' },
-    { id:'kidsbook', zh:'兒童圖畫書', zhCn:'儿童图画书', en:'children picture book style, soft and clear', img:'img/spring-festival/style-kidsbook.jpg' }
+    { id:'ink', zh:'中國水墨', zhCn:'中国水墨', en:'Chinese ink wash painting, soft brush strokes', zhLong:'中國水墨，柔和筆觸／江霧感', zhCnLong:'中国水墨，柔和笔触／江雾感', img:'img/spring-festival/style-ink.jpg' },
+    { id:'papercut', zh:'紅金剪紙', zhCn:'红金剪纸', en:'red and gold Chinese paper-cut folk art, flat shapes', zhLong:'紅金中國剪紙，平面對稱花紋，節慶民俗', zhCnLong:'红金中国剪纸，平面对称花纹，节庆民俗', img:'img/spring-festival/style-papercut.jpg' }, // MARKER: NY-PAPERCUT-ZHLONG-N1
+    { id:'gongbi', zh:'國畫工筆', zhCn:'国画工笔', en:'fine Chinese gongbi painting, detailed elegant lines', zhLong:'國畫工筆，細緻優雅線條', zhCnLong:'国画工笔，细致优雅线条', img:'img/spring-festival/style-gongbi.jpg' },
+    { id:'cartoon', zh:'卡通可愛', zhCn:'卡通可爱', en:'cute kawaii cartoon, big faces, simple shapes', zhLong:'簡單可愛卡通，大臉，粗線條，容易睇', zhCnLong:'简单可爱卡通，大脸，粗线条，容易看', img:'img/spring-festival/style-cartoon.jpg' }, // MARKER: NY-STYLE-CARTOON-N2
+    { id:'traditional', zh:'傳統年畫', zhCn:'传统年画', en:'traditional Chinese New Year nianhua poster style', zhLong:'傳統中國年畫海報風格', zhCnLong:'传统中国年画海报风格', img:'img/spring-festival/style-traditional.jpg' },
+    { id:'modern', zh:'現代插畫', zhCn:'现代插画', en:'modern festive illustration, clean bright colors', zhLong:'現代節慶插畫，乾淨明亮用色', zhCnLong:'现代节庆插画，干净明亮用色', img:'img/spring-festival/style-modern.jpg' },
+    { id:'lanternart', zh:'花燈風', zhCn:'花灯风', en:'glowing lantern festival art, warm red gold light', zhLong:'花燈節藝術，暖紅金光', zhCnLong:'花灯节艺术，暖红金光', img:'img/spring-festival/style-lanternart.jpg' },
+    { id:'kidsbook', zh:'兒童圖畫書', zhCn:'儿童图画书', en:'children picture book style, soft and clear', zhLong:'兒童圖畫書風格，柔和清楚', zhCnLong:'儿童图画书风格，柔和清楚', img:'img/spring-festival/style-kidsbook.jpg' }
   ],
   color: [
     { id:'red', zh:'紅色（紅包）', zhCn:'红色（红包）', en:'bright festive Chinese red, lucky envelope red', css:'linear-gradient(135deg,#dc2626,#fbbf24)' },
@@ -1122,14 +1129,14 @@ const dragonBoatData = {
     { id:'herbsmell', zh:'聞艾草', zhCn:'闻艾草', en:'smelling fresh green mugwort herbs', img:'img/dragon-boat/act-herbsmell.jpg' }
   ],
   style: [
-    { id:'ink', zh:'中國水墨', zhCn:'中国水墨', en:'Chinese ink wash painting, soft river mist brush strokes', img:'img/dragon-boat/style-ink.jpg' },
-    { id:'cartoon', zh:'卡通可愛', zhCn:'卡通可爱', en:'cute kawaii cartoon, big faces, simple shapes', img:'img/dragon-boat/style-cartoon.jpg' },
-    { id:'gongbi', zh:'國畫工筆', zhCn:'国画工笔', en:'fine Chinese gongbi painting, detailed elegant lines', img:'img/dragon-boat/style-gongbi.jpg' },
-    { id:'folk', zh:'傳統插畫', zhCn:'传统插画', en:'traditional Chinese folk illustration, festive flat colors', img:'img/dragon-boat/style-folk.jpg' },
-    { id:'poster', zh:'端午海報', zhCn:'端午海报', en:'bright Dragon Boat Festival poster style, bold shapes', img:'img/dragon-boat/style-poster.jpg' },
-    { id:'classic', zh:'古典風', zhCn:'古典风', en:'classical Chinese riverside scene, calm elegant mood', img:'img/dragon-boat/style-classic.jpg' },
-    { id:'watercolor', zh:'水彩', zhCn:'水彩', en:'soft watercolor riverside festival scene', img:'img/dragon-boat/style-watercolor.jpg' },
-    { id:'sticker', zh:'貼紙風', zhCn:'贴纸风', en:'cute sticker style dragon boat art', img:'img/dragon-boat/style-sticker.jpg' }
+    { id:'ink', zh:'中國水墨', zhCn:'中国水墨', en:'Chinese ink wash painting, soft river mist brush strokes', zhLong:'中國水墨，柔和筆觸／江霧感', zhCnLong:'中国水墨，柔和笔触／江雾感', img:'img/dragon-boat/style-ink.jpg' },
+    { id:'cartoon', zh:'卡通可愛', zhCn:'卡通可爱', en:'cute kawaii cartoon, big faces, simple shapes', zhLong:'簡單可愛卡通，大臉，粗線條，容易睇', zhCnLong:'简单可爱卡通，大脸，粗线条，容易看', img:'img/dragon-boat/style-cartoon.jpg' },
+    { id:'gongbi', zh:'國畫工筆', zhCn:'国画工笔', en:'fine Chinese gongbi painting, detailed elegant lines', zhLong:'國畫工筆，細緻優雅線條', zhCnLong:'国画工笔，细致优雅线条', img:'img/dragon-boat/style-gongbi.jpg' },
+    { id:'folk', zh:'傳統插畫', zhCn:'传统插画', en:'traditional Chinese folk illustration, festive flat colors', zhLong:'傳統中國民俗插畫，節慶平面色', zhCnLong:'传统中国民俗插画，节庆平面色', img:'img/dragon-boat/style-folk.jpg' },
+    { id:'poster', zh:'端午海報', zhCn:'端午海报', en:'bright Dragon Boat Festival poster style, bold shapes', zhLong:'明亮端午海報風，大膽形狀', zhCnLong:'明亮端午海报风，大胆形状', img:'img/dragon-boat/style-poster.jpg' },
+    { id:'classic', zh:'古典風', zhCn:'古典风', en:'classical Chinese riverside scene, calm elegant mood', zhLong:'古典中國河岸景，平靜優雅', zhCnLong:'古典中国河岸景，平静优雅', img:'img/dragon-boat/style-classic.jpg' },
+    { id:'watercolor', zh:'水彩', zhCn:'水彩', en:'soft watercolor riverside festival scene', zhLong:'復古水彩聖誕／節慶畫，溫暖懷舊', zhCnLong:'复古水彩圣诞／节庆画，温暖怀旧', img:'img/dragon-boat/style-watercolor.jpg' },
+    { id:'sticker', zh:'貼紙風', zhCn:'贴纸风', en:'cute sticker style dragon boat art', zhLong:'可愛貼紙風，粗邊簡單形狀', zhCnLong:'可爱贴纸风，粗边简单形状', img:'img/dragon-boat/style-sticker.jpg' }
   ],
   color: [
     { id:'green', zh:'綠色（艾草）', zhCn:'绿色（艾草）', en:'fresh mugwort green, leafy festival green', css:'linear-gradient(135deg,#15803d,#86efac)' },
@@ -1207,7 +1214,7 @@ const TEXT_SCALE_LABELS = ['標準', '大字', '超大'];
 let sel = { who: null, act: [], style: null, color: [] };
 let generated = false;
 let textScale = 0; // 0 standard, 1 big, 2 board
-let bigMode = false; // derived: textScale >= 1 (skip two-tap / auto-advance)
+let bigMode = false; // derived: textScale >= 1 (auto-advance on single-select)
 let whoMultiEnabled = false;
 let soundOn = true;
 let speakingId = null;
@@ -1260,6 +1267,12 @@ function speakChoice(text) {
   if (!soundOn) return;
   speak(text, 'choice');
 }
+// F1 UX-TAP-SPEAK: 點整張卡主路徑 = 讀卡面 zh（含 two-tap 第一下）
+function speakCardLabel(zh) {
+  if (!soundOn || !zh) return;
+  speak(String(zh));
+}
+/* === UX-TAP-SPEAK === */
 if (window.speechSynthesis) {
   window.speechSynthesis.onvoiceschanged = () => {
     detectVoice();
@@ -1557,7 +1570,9 @@ function renderAll() {
       ✅ 確認選擇 <i class="fa-solid fa-arrow-right ml-2"></i>
     </button>`;
   } else if (step === 5) {
-    nextWrap.innerHTML = '';
+    nextWrap.innerHTML = `<button type="button" onclick="fullResetForNextStudent()" class="bg-amber-500 text-white font-extrabold text-lg px-6 py-4 rounded-3xl shadow-lg border-2 border-amber-600">
+      🔄 重設 · 下一位
+    </button>`;
   } else {
     nextWrap.innerHTML = `<button onclick="go(1)" class="bg-orange-500 text-white font-extrabold text-lg px-8 py-4 rounded-3xl shadow-lg">
       下一頁 <i class="fa-solid fa-arrow-right ml-2"></i>
@@ -1584,15 +1599,17 @@ function commitPending() {
   return true;
 }
 
-// Scroll next-btn into view if it's below the fold
-function scrollToNextButton() {
-  const el = document.getElementById('nextWrap');
-  if (!el || !el.innerHTML.trim()) return;
-  const rect = el.getBoundingClientRect();
-  if (rect.top > window.innerHeight - 20) {
-    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
+// F5: SEN no page-scroll — 只准 grid／step 內 scroll；禁 window.scrollTo
+function resetInnerScroll() {
+  const sc = document.querySelector('.step-scroll');
+  if (sc) sc.scrollTop = 0;
+  const grid = document.querySelector('.step-panel.active .card-grid');
+  if (grid) grid.scrollTop = 0;
 }
+function scrollToNextButton() {
+  // no-op: #bottom-nav fixed；唔 scroll 成頁
+}
+/* === NO-PAGE-SCROLL-NAV === */
 
 function go(d) {
   if (d > 0) commitPending(); // 「下一頁 / 確認選擇」= 確認而家張卡
@@ -1601,7 +1618,7 @@ function go(d) {
   step = next;
   renderAll();
   updatePrompt();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  resetInnerScroll();
 }
 function goToStep(key) {
   commitPending();
@@ -1609,53 +1626,34 @@ function goToStep(key) {
   step = map[key] || 1;
   renderAll();
   updatePrompt();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  resetInnerScroll();
 }
 
 // ── Pick logic ────────────────────────────────────────────────────────────
-// Single (who/style): 1st tap → pending (green badge), 2nd tap / Next → confirm
-// Multi (act/color): immediate apply (toggle add/remove), no pending state needed
+// F4 UX-ONE-TAP: 單選（who/style）一撳即揀（有老師班）；multi 即 toggle
+// pending/two-tap 路徑停用（commitPending 仍 no-op 安全）
 function pick(key, id) {
   const item = getDataList(key).find(x => x.id === id);
   if (!item) return;
 
-  // Multi-select: immediate apply — no pending state
+  // F1 UX-TAP-SPEAK: 每次點整卡即講
+  speakCardLabel(item.zh);
+
+  // clear any stale pending
+  pendingKey = null;
+  pendingId = null;
+  clearTimeout(_pendingTimer);
+
   if (isMulti(key)) {
     doApply(key, item);
     return;
   }
 
-  // Single-select: pending flow
-  if (bigMode) {
-    pendingKey = null;
-    pendingId = null;
-    doApply(key, item);
-    autoAdvance(key);
-    return;
-  }
-
-  if (pendingKey === key && pendingId === id) {
-    // Second tap → confirm
-    pendingKey = null;
-    pendingId = null;
-    clearTimeout(_pendingTimer);
-    doApply(key, item);
-    autoAdvance(key);
-  } else {
-    // First tap → show pending badge; auto-clear after 2s so stale state doesn't block
-    clearTimeout(_pendingTimer);
-    pendingKey = key;
-    pendingId = id;
-    _pendingTimer = setTimeout(() => {
-      // Timeout: commit as confirmed (same as Next behavior)
-      const pItem = getDataList(pendingKey).find(x => x.id === pendingId);
-      pendingKey = null;
-      pendingId = null;
-      if (pItem) doApply(key, pItem);
-    }, 2000);
-    renderAll();
-  }
+  // Single-select: one-tap apply
+  doApply(key, item);
+  autoAdvance(key);
 }
+/* === UX-ONE-TAP === */
 
 // Shared apply + post-apply feedback
 function doApply(key, item) {
@@ -1666,7 +1664,7 @@ function doApply(key, item) {
     return;
   }
   playChime();
-  if (result !== 'removed') speakChoice(item.zh);
+  // TTS 改由 pick() speakCardLabel（避免 first-tap 無聲 + apply 重複講）
   generated = false;
   renderAll();
   updatePrompt();
@@ -1682,7 +1680,7 @@ function autoAdvance(key) {
       step = step + 1;
       renderAll();
       updatePrompt();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      resetInnerScroll(); // F5: 唔用 window.scrollTo
     }, 600);
   }
 }
@@ -1795,11 +1793,22 @@ function updatePrompt() {
   const colCn = colItems.length ? `颜色是${selLabelCn('color')}。` : '颜色：未选。';
   const colEn = colItems.length ? `Colors: ${selLabelEn('color')}.` : 'Colors: not chosen.';
 
+  // F3 STYLE-PROMPT-LONG: 卡面短名 + 括號長規格（禁只出短名）
+  const styleLineZh = st
+    ? (st.zhLong ? `畫風係${st.zh}（${st.zhLong}）。` : `畫風係${st.zh}。`)
+    : '畫風：未揀。';
+  const styleLineCn = st
+    ? (st.zhCnLong || st.zhLong
+        ? `画风是${st.zhCn || st.zh}（${st.zhCnLong || st.zhLong}）。`
+        : `画风是${st.zhCn || st.zh}。`)
+    : '画风：未选。';
+  const styleLineEn = st ? `Art style: ${st.en}.` : 'Art style: not chosen.';
+
   const zh = [
     themeOpening.zh,
     whoZh,
     actZh,
-    st ? `畫風係${st.zh}。` : '畫風：未揀。',
+    styleLineZh,
     colZh,
     '畫面要大、清楚、溫暖、適合小朋友。',
     '負面：' + negZh
@@ -1809,7 +1818,7 @@ function updatePrompt() {
     themeOpening.zhCn,
     whoCn,
     actCn,
-    st ? `画风是${st.zhCn || st.zh}。` : '画风：未选。',
+    styleLineCn,
     colCn,
     '画面要大、清楚、温暖、适合小朋友。',
     '负面：' + negCn
@@ -1819,11 +1828,12 @@ function updatePrompt() {
     themeOpening.en,
     whoEn,
     actEn,
-    st ? `Art style: ${st.en}.` : 'Art style: not chosen.',
+    styleLineEn,
     colEn,
     'Big clear shapes, warm and safe for children, simple composition, centered subject.',
     'Negative prompt: ' + negEn
   ].filter(Boolean).join(' ');
+/* === STYLE-PROMPT-LONG === */
 
   document.getElementById('outZh').textContent = zh;
   document.getElementById('outCn').textContent = cn;
@@ -1899,12 +1909,20 @@ function resetAll() {
   pendingKey = null;
   pendingId = null;
   clearTimeout(_pendingTimer);
+  try { clearTimeout(window._advTimer); } catch {}
   const nameEl = document.getElementById('studentName');
   if (nameEl) nameEl.value = '';
   window.speechSynthesis?.cancel();
   resetImageGen();
+  // lang tab 保持老師偏好；結果文案由 updatePrompt 重寫
   renderAll();
   updatePrompt();
+}
+/* === UX-RESET-NEXT === */
+// F2: 結果頁／底欄「重設 · 下一位」→ 清選 + wizard 步1
+function fullResetForNextStudent() {
+  resetAll();
+  showToast('已重設 · 下一位由步1開始', 'bg-amber-500');
 }
 
 function applyTextScale(n, {persist=true, rerender=true} = {}) {
