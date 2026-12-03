@@ -864,7 +864,42 @@ body.app-shell .step-panel button[id$="MoreBtn"] {
   font-size: 0.95rem !important;
   margin-top: 0.35rem !important;
 }
-#imageGenSection { display: none !important; }
+/* IMAGE-GEN-STYLE-V1: 結果頁內聯生成圖（跟 wizard 畫風） */
+#imageGenSection {
+  display: block;
+  margin-top: 0.5rem;
+}
+#imageGenSection.is-hidden,
+#imageGenSection.hidden {
+  display: none !important;
+}
+#imageGenSection .igen-box {
+  border: 2px solid #c4b5fd;
+  background: #f5f3ff;
+  border-radius: 1rem;
+  padding: 0.65rem 0.75rem;
+}
+#imageGenSection #btnGenerateImage {
+  min-height: 48px;
+  width: 100%;
+  font-weight: 800;
+  border-radius: 0.9rem;
+  background: #7c3aed;
+  color: #fff;
+  border: 2px solid #6d28d9;
+  font-size: 1.05rem;
+}
+#imageGenSection #generatedImage {
+  max-height: 36vh;
+  object-fit: contain;
+  background: #fff;
+}
+#imageGenStatus {
+  font-weight: 800;
+  color: #6d28d9;
+  text-align: center;
+  padding: 0.5rem;
+}
 
 body.app-shell #bottom-nav {
   flex: 0 0 auto !important;
@@ -1028,7 +1063,7 @@ body.app-shell > nav.sticky { display: none !important; }
           <button onclick="window.print()" class="bg-blue-100 text-blue-700 font-extrabold px-3 py-1 rounded-xl border-2 border-blue-300 text-sm no-print">
             <i class="fa-solid fa-print mr-1"></i>列印
           </button>
-          <span class="text-xs font-bold text-stone-500 no-print" id="resultHint">老師可複製去圖像 AI</span>
+          <span class="text-xs font-bold text-stone-500 no-print" id="resultHint">可複製提詞 · 或用畫風生成圖</span>
         </div>
       </div>
       <p id="outZh" class="bg-white rounded-2xl p-3 min-h-[72px] text-base font-semibold leading-relaxed border-2 border-orange-100">
@@ -1042,23 +1077,34 @@ body.app-shell > nav.sticky { display: none !important; }
       <button type="button" id="btnResetNext" onclick="fullResetForNextStudent()" class="mt-2 w-full bg-amber-100 text-amber-900 font-extrabold py-3 rounded-2xl border-2 border-amber-300 no-print">
         🔄 重設 · 下一位
       </button>
-<div id="imageGenResult" class="hidden mt-3">
-          <img id="generatedImage" class="w-full rounded-2xl border-2 border-orange-200" alt="">
-          <p id="imageGenPrompt" class="text-xs text-stone-500 mt-2 font-mono break-all"></p>
-          <div class="flex gap-2 mt-2">
-            <a id="downloadImageLink" class="flex-1 bg-blue-100 text-blue-700 font-extrabold px-3 py-2 rounded-xl border-2 border-blue-300 text-sm text-center" href="#" download="midautumn.png">
-              <i class="fa-solid fa-download mr-1"></i>下載
-            </a>
-            <button onclick="generateImage()" class="flex-1 bg-orange-100 text-orange-700 font-extrabold px-3 py-2 rounded-xl border-2 border-orange-300 text-sm">
-              <i class="fa-solid fa-rotate mr-1"></i>重生
-            </button>
+      <!-- IMAGE-GEN-STYLE-V1 -->
+      <div id="imageGenSection" class="no-print hidden mt-3">
+        <div class="igen-box">
+          <p class="font-extrabold text-purple-800 mb-1">🎨 生成圖（跟已揀畫風）</p>
+          <p id="imageGenStyleHint" class="text-sm font-bold text-stone-700 mb-2">畫風：—</p>
+          <button type="button" id="btnGenerateImage" onclick="generateImage()">
+            ✨ 用畫風生成圖
+          </button>
+          <div id="imageGenStatus" class="hidden mt-2">⏳ 生成緊…請等陣</div>
+          <div id="imageGenResult" class="hidden mt-3">
+            <img id="generatedImage" class="w-full rounded-2xl border-2 border-orange-200" alt="">
+            <p id="imageGenPrompt" class="text-xs text-stone-500 mt-2 font-mono break-all max-h-16 overflow-auto"></p>
+            <div class="flex gap-2 mt-2">
+              <a id="downloadImageLink" class="flex-1 bg-blue-100 text-blue-700 font-extrabold px-3 py-2 rounded-xl border-2 border-blue-300 text-sm text-center" href="#" download="festival-art.jpg">
+                <i class="fa-solid fa-download mr-1"></i>下載
+              </a>
+              <button type="button" onclick="generateImage()" class="flex-1 bg-orange-100 text-orange-700 font-extrabold px-3 py-2 rounded-xl border-2 border-orange-300 text-sm">
+                <i class="fa-solid fa-rotate mr-1"></i>重生
+              </button>
+            </div>
+          </div>
+          <div id="imageGenError" class="hidden mt-3 bg-red-50 border-2 border-red-300 rounded-2xl p-3 text-sm">
+            <p class="text-red-700 font-bold mb-2">⚠️ 生成失敗</p>
+            <p id="imageGenErrorMsg" class="text-stone-600 mb-2"></p>
+            <button type="button" onclick="generateImage()" class="bg-red-500 text-white font-extrabold px-3 py-1 rounded-xl text-sm">重試</button>
           </div>
         </div>
-        <div id="imageGenError" class="hidden mt-3 bg-red-50 border-2 border-red-300 rounded-2xl p-3 text-sm">
-          <p class="text-red-700 font-bold mb-2">⚠️ 生成失敗</p>
-          <p id="imageGenErrorMsg" class="text-stone-600 mb-2"></p>
-          <button onclick="generateImage()" class="bg-red-500 text-white font-extrabold px-3 py-1 rounded-xl text-sm">重試</button>
-        </div>
+      </div>
       </div>
     </div>
   </div>
@@ -1173,21 +1219,21 @@ body.app-shell > nav.sticky { display: none !important; }
               <i class="fa-solid fa-print mr-1"></i>列印 Worksheet
             </button>
           </div>
-          <!-- Image generation (sprint v1.2.3, feature E — OFF by default per user decision) -->
+          <!-- Image generation — student path ON when enabled; style from wizard step -->
           <div class="border-t-2 border-stone-200 pt-4">
             <h3 class="font-extrabold text-stone-700 mb-2">🎨 圖像生成</h3>
-            <p class="text-sm text-stone-500 mb-3">用 Pollinations.ai (免費、免 API key) 即場生成中秋圖。預設關閉，老師自己 enable。</p>
+            <p class="text-sm text-stone-500 mb-3">結果頁用已揀<strong>畫風</strong> + 提詞出圖（Pollinations）。預設開；可關。</p>
             <div class="flex items-center gap-3">
               <label class="inline-flex items-center cursor-pointer">
-                <input type="checkbox" id="imageGenToggle" class="sr-only peer" onchange="toggleImageGen(this.checked)">
+                <input type="checkbox" id="imageGenToggle" class="sr-only peer" onchange="toggleImageGen(this.checked)" checked>
                 <div class="relative w-11 h-6 bg-stone-300 rounded-full peer-checked:bg-purple-500 transition">
                   <div class="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full transition peer-checked:translate-x-5"></div>
                 </div>
-                <span class="ml-3 text-sm font-bold text-stone-700">允許學生直接生成圖像</span>
+                <span class="ml-3 text-sm font-bold text-stone-700">結果頁顯示「生成圖」</span>
               </label>
             </div>
             <button onclick="generateImage()" class="mt-3 w-full bg-purple-100 text-purple-700 font-extrabold px-3 py-2 rounded-2xl border-2 border-purple-300 text-sm">
-              <i class="fa-solid fa-flask mr-1"></i>老師自己預覽生成
+              <i class="fa-solid fa-flask mr-1"></i>老師預覽生成
             </button>
           </div>
         </div>
@@ -2067,6 +2113,7 @@ function updatePrompt() {
     document.getElementById('outZh').textContent = '請先撳圖揀主角、活動、畫風、顏色。';
     document.getElementById('outCn').textContent = '请先点图选主角、活动、画风、颜色。';
     document.getElementById('outEn').textContent = 'Please pick who / action / style / color first.';
+    updateImageGenSection();
     return;
   }
 
@@ -2114,7 +2161,9 @@ function updatePrompt() {
         ? `画风是${st.zhCn || st.zh}（${st.zhCnLong || st.zhLong}）。`
         : `画风是${st.zhCn || st.zh}。`)
     : '画风：未选。';
-  const styleLineEn = st ? `Art style: ${st.en}.` : 'Art style: not chosen.';
+  const styleLineEn = st
+    ? `Art style: ${st.en}. Apply this art style strictly throughout the image.`
+    : 'Art style: not chosen.';
 
   const zh = [
     themeOpening.zh,
@@ -2150,6 +2199,7 @@ function updatePrompt() {
   document.getElementById('outZh').textContent = zh;
   document.getElementById('outCn').textContent = cn;
   document.getElementById('outEn').textContent = en;
+  updateImageGenSection();
 }
 
 function generatePrompt() {
@@ -2234,6 +2284,7 @@ function resetAll() {
 // F2: 結果頁／底欄「重設 · 下一位」→ 清選 + wizard 步1
 function fullResetForNextStudent() {
   resetAll();
+  resetImageGen();
   showToast('已重設 · 下一位由步1開始', 'bg-amber-500');
 }
 
@@ -2371,12 +2422,12 @@ function printWorksheet() {
   setTimeout(() => window.print(), 120); // small delay so CSS applies before print dialog
 }
 
-// ── Image Generation (sprint v1.2.3, feature E) ──────────────────────────
-// OFF by default per user decision. Pollinations.ai (free, no API key, CORS open).
-// All state session-only — no API keys stored anywhere.
+// ── Image Generation · IMAGE-GEN-STYLE-V1 ────────────────────────────────
+// 結果頁出圖；畫風 = wizard step3 sel.style（en + zhLong 已入提詞）
+// Pollinations.ai free · no API key. Default ON（老師可關）.
 const IMAGE_GEN_KEY = 'midautumn_enable_image_gen';
-let imageGenEnabled = false;
-let imageGenController = null; // AbortController for in-flight requests
+let imageGenEnabled = true;
+let imageGenController = null;
 
 function toggleImageGen(on) {
   imageGenEnabled = !!on;
@@ -2384,23 +2435,54 @@ function toggleImageGen(on) {
   const cb = document.getElementById('imageGenToggle');
   if (cb && cb.checked !== imageGenEnabled) cb.checked = imageGenEnabled;
   updateImageGenSection();
-  showToast(imageGenEnabled ? '圖像生成已啟用' : '圖像生成已關閉', imageGenEnabled ? 'bg-purple-500' : 'bg-stone-500');
+  showToast(imageGenEnabled ? '圖像生成已開' : '圖像生成已關', imageGenEnabled ? 'bg-purple-500' : 'bg-stone-500');
 }
 
-// Show image-gen UI only when (a) teacher enabled, (b) all 4 picked, (c) panel visible
 function updateImageGenSection() {
   const allPicked = !!(hasSelection('who') && hasSelection('act') && sel.style && hasSelection('color'));
   const section = document.getElementById('imageGenSection');
-  if (section) section.classList.toggle('hidden', !(imageGenEnabled && allPicked));
+  const hint = document.getElementById('imageGenStyleHint');
+  const show = imageGenEnabled && allPicked && step === 5;
+  if (section) {
+    section.classList.toggle('hidden', !show);
+    section.classList.toggle('is-hidden', !show);
+  }
+  if (hint) {
+    if (sel.style) {
+      const st = sel.style;
+      hint.textContent = '畫風：' + st.zh + (st.zhLong ? '（' + st.zhLong + '）' : '');
+    } else {
+      hint.textContent = '畫風：未揀';
+    }
+  }
 }
 
 function resetImageGen() {
   if (imageGenController) { try { imageGenController.abort(); } catch {} imageGenController = null; }
-  const ids = ['imageGenStatus', 'imageGenResult', 'imageGenError'];
-  ids.forEach(id => { const el = document.getElementById(id); if (el) el.classList.add('hidden'); });
-  const img = document.getElementById('generatedImage'); if (img) { img.src = ''; img.alt = ''; }
-  const link = document.getElementById('downloadImageLink'); if (link) link.href = '#';
-  const promptEl = document.getElementById('imageGenPrompt'); if (promptEl) promptEl.textContent = '';
+  ['imageGenStatus', 'imageGenResult', 'imageGenError'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.add('hidden');
+  });
+  const img = document.getElementById('generatedImage');
+  if (img) { img.src = ''; img.alt = ''; }
+  const link = document.getElementById('downloadImageLink');
+  if (link) link.href = '#';
+  const promptEl = document.getElementById('imageGenPrompt');
+  if (promptEl) promptEl.textContent = '';
+}
+
+function buildImageGenPrompt() {
+  // EN 提詞 + 強制畫風 lock + 無字安全
+  let en = (document.getElementById('outEn')?.textContent || '').trim();
+  if (!en || en.startsWith('Please pick') || en.includes('not chosen')) {
+    return '';
+  }
+  const st = sel.style;
+  const styleLock = st
+    ? ` Art style ONLY: ${st.en}. Strictly follow this art style.`
+    : '';
+  const safety = ' Children friendly wholesome illustration, soft pastel, clear single scene, no text, no letters, no watermark, no logo, square composition.';
+  return (en + styleLock + safety).replace(/\s+/g, ' ').trim();
 }
 
 async function generateImage() {
@@ -2411,58 +2493,62 @@ async function generateImage() {
   const linkEl = document.getElementById('downloadImageLink');
   const promptEl = document.getElementById('imageGenPrompt');
 
-  // Get English prompt (Pollinations works best with English)
-  const enText = document.getElementById('outEn').textContent || '';
-  if (!enText || enText.startsWith('Please pick')) {
-    showToast('先生成提詞先生成圖', 'bg-red-500');
+  if (!sel.style) {
+    showToast('請先揀畫風', 'bg-red-500');
+    return;
+  }
+  const genPrompt = buildImageGenPrompt();
+  if (!genPrompt) {
+    showToast('請先完成四步再生成', 'bg-red-500');
     return;
   }
 
-  // Abort any in-flight request
   if (imageGenController) { try { imageGenController.abort(); } catch {} }
   imageGenController = new AbortController();
 
-  // Reset UI
-  resultEl.classList.add('hidden');
-  errorEl.classList.add('hidden');
-  statusEl.classList.remove('hidden');
-  imgEl.src = '';
-  imgEl.alt = '';
-  linkEl.href = '#';
-  promptEl.textContent = enText;
+  if (resultEl) resultEl.classList.add('hidden');
+  if (errorEl) errorEl.classList.add('hidden');
+  if (statusEl) statusEl.classList.remove('hidden');
+  if (imgEl) { imgEl.src = ''; imgEl.alt = ''; }
+  if (linkEl) linkEl.href = '#';
+  if (promptEl) promptEl.textContent = genPrompt;
 
-  // Add Mid-Autumn style suffix for better generation
   const seed = Math.floor(Math.random() * 100000);
-  const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(enText)}?width=512&height=512&seed=${seed}&nologo=true`;
+  const url = `https://image.pollinations.ai/prompt/${encodeURIComponent(genPrompt)}?width=768&height=768&seed=${seed}&nologo=true&enhance=true`;
 
   try {
-    const timeoutMs = 60000;
-    const timeoutId = setTimeout(() => { try { imageGenController.abort(); } catch {} }, timeoutMs);
+    const timeoutId = setTimeout(() => { try { imageGenController.abort(); } catch {} }, 90000);
     const res = await fetch(url, { signal: imageGenController.signal });
     clearTimeout(timeoutId);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const blob = await res.blob();
     if (!blob.type.startsWith('image/')) throw new Error('Not an image');
     const blobUrl = URL.createObjectURL(blob);
-    imgEl.src = blobUrl;
-    imgEl.alt = enText.slice(0, 100);
-    linkEl.href = blobUrl;
-    linkEl.download = `midautumn-${Date.now()}.jpg`;
-    resultEl.classList.remove('hidden');
-    showToast('🌕 圖像生成完成！', 'bg-purple-500');
+    if (imgEl) {
+      imgEl.src = blobUrl;
+      imgEl.alt = (sel.style?.zh || 'festival') + ' generated';
+    }
+    if (linkEl) {
+      linkEl.href = blobUrl;
+      linkEl.download = `festival-${currentTheme}-${sel.style?.id || 'art'}-${Date.now()}.jpg`;
+    }
+    if (resultEl) resultEl.classList.remove('hidden');
+    showToast('🎨 圖好啦！畫風：' + (sel.style?.zh || ''), 'bg-purple-500');
   } catch (e) {
     if (e.name === 'AbortError') {
       showToast('已取消', 'bg-stone-500');
       return;
     }
-    document.getElementById('imageGenErrorMsg').textContent = e.message || '網絡錯誤，請重試';
-    errorEl.classList.remove('hidden');
+    const msgEl = document.getElementById('imageGenErrorMsg');
+    if (msgEl) msgEl.textContent = e.message || '網絡錯誤，請重試';
+    if (errorEl) errorEl.classList.remove('hidden');
     showToast('生成失敗：' + (e.message || '網絡錯誤'), 'bg-red-500');
   } finally {
-    statusEl.classList.add('hidden');
+    if (statusEl) statusEl.classList.add('hidden');
     imageGenController = null;
   }
 }
+/* === IMAGE-GEN-STYLE-V1 === */
 
 // ── Teacher Mode ───────────────────────────────────────────────────────────
 function openTeacherMode() {
@@ -2847,16 +2933,16 @@ try {
   const saved = JSON.parse(localStorage.getItem(SHOW_MORE_KEY) || '{}');
   ['who','act','style','color'].forEach(k => { if (saved[k]) showMore[k] = true; });
 } catch {}
-// Restore image generation toggle (sprint v1.2.3 — default OFF)
+// Restore image generation toggle — default ON; only '0' turns off
 try {
   const savedImg = localStorage.getItem(IMAGE_GEN_KEY);
-  if (savedImg === '1') {
-    imageGenEnabled = true;
-    const cb = document.getElementById('imageGenToggle');
-    if (cb) cb.checked = true;
-  }
+  if (savedImg === '0') imageGenEnabled = false;
+  else imageGenEnabled = true;
+  const cb = document.getElementById('imageGenToggle');
+  if (cb) cb.checked = imageGenEnabled;
 } catch {}
 renderAll();
+updateImageGenSection();
 
 /* ===== v1.4.2 Theme switcher logic ===== */
 (function() {
