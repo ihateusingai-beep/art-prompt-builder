@@ -996,8 +996,8 @@ body.app-shell > nav.sticky { display: none !important; }
     <!-- Step 1 -->
     <section id="step-1" class="step-panel active">
       <h2>👤 邊個係主角？</h2>
-      <p id="whoPickGuide" class="hint">撳卡即揀 · 即聽（多選開咗最多 2）</p>
-      <p id="whoPickHint" class="hidden hint" style="color:#ea580c;font-weight:800">已揀 0 / 2</p>
+      <p id="whoPickGuide" class="hint">撳卡即揀 · 即聽（多選開咗最多 5）</p>
+      <p id="whoPickHint" class="hidden hint" style="color:#ea580c;font-weight:800">已揀 0 / 5</p>
       <div class="card-grid" id="who-grid"></div>
       <button id="whoMoreBtn" onclick="toggleShowMore('who')" class="more-btn hidden w-full bg-white text-orange-600 font-extrabold rounded-2xl border-2 border-orange-200">
         <i class="fa-solid fa-plus-circle mr-1"></i>顯示更多
@@ -1007,8 +1007,8 @@ body.app-shell > nav.sticky { display: none !important; }
     <!-- Step 2 -->
     <section id="step-2" class="step-panel">
       <h2>🎯 佢哋做緊咩？</h2>
-      <p class="hint">可揀 1–2 件 · 撳加／再撳減</p>
-      <p id="actPickHint" class="hint" style="color:#ea580c;font-weight:800">已揀 0 / 2</p>
+      <p class="hint">可揀 1–5 件 · 撳加／再撳減</p>
+      <p id="actPickHint" class="hint" style="color:#ea580c;font-weight:800">已揀 0 / 5</p>
       <div class="card-grid" id="act-grid"></div>
       <button id="actMoreBtn" onclick="toggleShowMore('act')" class="more-btn hidden w-full bg-white text-orange-600 font-extrabold rounded-2xl border-2 border-orange-200">
         <i class="fa-solid fa-plus-circle mr-1"></i>顯示更多
@@ -1028,8 +1028,8 @@ body.app-shell > nav.sticky { display: none !important; }
     <!-- Step 4 -->
     <section id="step-4" class="step-panel">
       <h2>🌙 顏色</h2>
-      <p class="hint">可揀 1–2 種色</p>
-      <p id="colorPickHint" class="hint" style="color:#ea580c;font-weight:800">已揀 0 / 2</p>
+      <p class="hint">可揀 1–5 種色</p>
+      <p id="colorPickHint" class="hint" style="color:#ea580c;font-weight:800">已揀 0 / 5</p>
       <div class="card-grid" id="color-grid"></div>
       <button id="colorMoreBtn" onclick="toggleShowMore('color')" class="more-btn hidden w-full bg-white text-orange-600 font-extrabold rounded-2xl border-2 border-orange-200">
         <i class="fa-solid fa-plus-circle mr-1"></i>顯示更多
@@ -1369,7 +1369,7 @@ const springFestivalData = {
     { id:'mom', zh:'媽媽', zhCn:'妈妈', en:'a kind mother in festive red clothes', img:'img/spring-festival/who-mom.jpg' },
     { id:'dad', zh:'爸爸', zhCn:'爸爸', en:'a kind father smiling warmly', img:'img/spring-festival/who-dad.jpg' },
     { id:'kids', zh:'小朋友', zhCn:'小朋友', en:'cheerful children in new year outfits', img:'img/spring-festival/who-kids.jpg' },
-    { id:'grandparents', zh:'爺爺奶奶', zhCn:'爷爷奶奶', en:'kind grandpa and grandma together', img:'img/spring-festival/who-grandparents.jpg' },
+    { id:'grandparents', zh:'爺爺嫲嫲', zhCn:'爷爷嫲嫲', en:'kind grandpa and grandma together', img:'img/spring-festival/who-grandparents.jpg' },
     { id:'lion', zh:'舞獅', zhCn:'舞狮', en:'a colorful friendly Chinese lion dance costume', img:'img/spring-festival/who-lion.jpg' },
     { id:'caishen', zh:'財神', zhCn:'财神', en:'a friendly cheerful Chinese god of wealth with gold ingot', img:'img/spring-festival/who-caishen.jpg' },
     { id:'family', zh:'全家福', zhCn:'全家福', en:'a warm whole family reunion portrait', img:'img/spring-festival/who-family.jpg' },
@@ -1381,14 +1381,13 @@ const springFestivalData = {
     { id:'teacher', zh:'老師', zhCn:'老师', en:'a kind smiling teacher', img:'img/spring-festival/who-teacher.jpg' }
   ], // MARKER: NY-WHO-ME-TEACHER-N3
   act: [
-    { id:'redpacket', zh:'拎紅包', zhCn:'拿红包', en:'holding bright red envelopes with gold patterns', img:'img/spring-festival/act-redpacket.jpg' },
     { id:'couplet', zh:'貼揮春', zhCn:'贴春联', en:'pasting red Chinese New Year couplets on a door', img:'img/spring-festival/act-couplet.jpg' },
     { id:'fireworks', zh:'放煙花', zhCn:'放烟花', en:'watching colorful safe fireworks in the night sky', img:'img/spring-festival/act-fireworks.jpg' },
     { id:'visit', zh:'拜年', zhCn:'拜年', en:'paying New Year visits with warm greetings and smiles', img:'img/spring-festival/act-visit.jpg' },
     { id:'niangao', zh:'食年糕', zhCn:'吃年糕', en:'happily eating sweet sticky rice cake', img:'img/spring-festival/act-niangao.jpg' },
     { id:'liondance', zh:'睇舞獅', zhCn:'看舞狮', en:'watching a lively Chinese lion dance performance', img:'img/spring-festival/act-liondance.jpg' },
-    { id:'laissee', zh:'逗利是', zhCn:'收红包', en:'receiving lucky red packets with joy', img:'img/spring-festival/act-laissee.jpg' },
-    { id:'lantern', zh:'拎燈籠', zhCn:'提灯笼', en:'holding bright red festival lanterns', img:'img/spring-festival/act-lantern.jpg' },
+    { id:'laissee', zh:'逗利是', zhCn:'收利是', en:'receiving lucky red packets with joy', img:'img/spring-festival/act-laissee.jpg' },
+    { id:'lantern', zh:'提燈籠', zhCn:'提灯笼', en:'holding bright red festival lanterns', img:'img/spring-festival/act-lantern.jpg' },
     { id:'dumpling', zh:'食餃子', zhCn:'吃饺子', en:'happily eating dumplings together', img:'img/spring-festival/act-dumpling.jpg' },
     { id:'market', zh:'行年宵', zhCn:'逛年宵', en:'walking through a festive new year market', img:'img/spring-festival/act-market.jpg' },
     { id:'photo', zh:'影全家福', zhCn:'拍全家福', en:'taking a warm family new year photo', img:'img/spring-festival/act-photo.jpg' }, // MARKER: NY-ACT-PHOTO-NOTEXT
@@ -1400,8 +1399,12 @@ const springFestivalData = {
     { id:'share', zh:'分享', zhCn:'分享', en:'happily sharing festive snacks and treats with friends', img:'img/spring-festival/act-share.jpg' },
     { id:'tidy', zh:'收拾', zhCn:'收拾', en:'tidying toys neatly and putting things back in place', img:'img/spring-festival/act-tidy.jpg' },
     { id:'hello', zh:'問好', zhCn:'问好', en:'politely waving hello and greeting family warmly', img:'img/spring-festival/act-hello.jpg' },
-    { id:'care', zh:'關心', zhCn:'关心', en:'caring for family by gently offering a warm drink', img:'img/spring-festival/act-care.jpg' }
-  ], // MARKER: NY-ACT-NEWCLOTHES-CLEAN-N4 + NY-ACT-VALUE-V1
+    { id:'care', zh:'關心', zhCn:'关心', en:'caring for family by gently offering a warm drink', img:'img/spring-festival/act-care.jpg' },
+    // MARKER: NY-VOCAB-P2 — 團年飯 · 玩風車
+    { id:'reunion', zh:'團年飯', zhCn:'团年饭', en:'sharing a warm Chinese New Year reunion dinner with family', img:'img/spring-festival/act-reunion.jpg' },
+    { id:'pinwheel', zh:'玩風車', zhCn:'玩风车', en:'happily playing with a colorful pinwheel at the new year fair', img:'img/spring-festival/act-pinwheel.jpg' }
+  ], // MARKER: NY-VOCAB-P2 + NY-TEACHER-VOCAB-FIX
+  // NY-TEACHER-VOCAB-FIX: 爺爺嫲嫲 · 只留逗利是（刪拎紅包）· 提燈籠
   style: [
     { id:'ink', zh:'中國水墨', zhCn:'中国水墨', en:'Chinese ink wash painting, soft brush strokes', zhLong:'中國水墨，柔和筆觸／江霧感', zhCnLong:'中国水墨，柔和笔触／江雾感', img:'img/spring-festival/style-ink.jpg' },
     { id:'papercut', zh:'紅金剪紙', zhCn:'红金剪纸', en:'red and gold Chinese paper-cut folk art, flat shapes', zhLong:'紅金中國剪紙，平面對稱花紋，節慶民俗', zhCnLong:'红金中国剪纸，平面对称花纹，节庆民俗', img:'img/spring-festival/style-papercut.jpg' }, // MARKER: NY-PAPERCUT-ZHLONG-N1
@@ -1539,7 +1542,7 @@ let step = 1;
 const total = 5;
 let tab = 'zh';
 const MULTI_KEYS = { act: true, color: true }; // who via whoMultiEnabled（預設開）
-const MULTI_MAX = 2;
+const MULTI_MAX = 5; // NY-VOCAB-P2: multi 最多 5
 const TEXT_SCALE_KEY = 'midautumn_text_scale';
 const WHO_MULTI_KEY = 'midautumn_who_multi';
 const TEXT_SCALE_LABELS = ['標準', '大字', '超大'];
@@ -1547,7 +1550,7 @@ let sel = { who: [], act: [], style: null, color: [] }; // who 預設 multi 陣�
 let generated = false;
 let textScale = 0; // 0 standard, 1 big, 2 board
 let bigMode = false; // derived: textScale >= 1 (auto-advance on single-select)
-// WHO-MULTI-DEFAULT: 主角預設可多選（最多2）；工具列黃掣仍可關
+// WHO-MULTI-DEFAULT: 主角預設可多選（最多 MULTI_MAX）；工具列黃掣仍可關
 let whoMultiEnabled = true;
 let soundOn = true;
 let speakingId = null;
@@ -1757,7 +1760,7 @@ function updateMultiHints() {
   }
   if (whoGuide) {
     whoGuide.innerHTML = whoMultiEnabled
-      ? '<i class="fa-solid fa-layer-group text-yellow-500 mr-1"></i>可揀 <b>1 至 2</b> 個主角（再撳取消）· 撳卡即聽'
+      ? '<i class="fa-solid fa-layer-group text-yellow-500 mr-1"></i>可揀 <b>1 至 ' + MULTI_MAX + '</b> 個主角（再撳取消）· 撳卡即聽'
       : '<i class="fa-solid fa-hand-pointer text-orange-400 mr-1"></i>撳卡即揀 · 即聽';
   }
   const wbtn = document.getElementById('whoMultiBtn');
@@ -2338,7 +2341,7 @@ function setWhoMulti(on, {persist=true, rerender=true} = {}) {
 }
 function toggleWhoMulti() {
   setWhoMulti(!whoMultiEnabled);
-  showToast(whoMultiEnabled ? '主角多選已開（最多2）' : '主角改回單選', whoMultiEnabled ? 'bg-yellow-500' : 'bg-stone-500');
+  showToast(whoMultiEnabled ? '主角多選已開（最多' + MULTI_MAX + '）' : '主角改回單選', whoMultiEnabled ? 'bg-yellow-500' : 'bg-stone-500');
 }
 
 function toggleFullscreen() {
