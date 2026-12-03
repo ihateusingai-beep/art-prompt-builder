@@ -1510,33 +1510,59 @@ let pendingKey = null;   // key awaiting confirm in normal mode
 let pendingId = null;    // id of the pending card
 let _pendingTimer = null;
 
-// ── Voice ────────────────────────────────────────────────────────────────
-// voiceMap tracks the best available voice per language family
-// Fallback chain (per memory rule 13 F1): zh-HK → zh-CN → en
-let voiceMap = { 'zh-hk': null, 'zh-cn': null, 'en': null };
+// ── Voice · TTS-YUE-LOCK ────────────────────────────────────────────────
+// 硬鎖廣東話：只綁 yue / zh-HK / Sinji / 善怡 / Google HK
+// 禁 fallback zh-CN／zh-TW／普通話（冇粵語聲 → 淨 lang=zh-HK）
+let yueVoice = null;
+let hasYueVoice = false;
+function isYueVoice(v) {
+  if (!v) return false;
+  const s = ((v.lang || '') + ' ' + (v.name || '')).toLowerCase();
+  if (/yue\b|zh[-_]?yue|cantonese|zh[-_]hk|hong\s*kong|sinji|善怡/.test(s)) return true;
+  if (/google\s*粤|google.*\bhk\b|microsoft.*(hiuman|juujai|wanlung)|yue-hk/.test(s)) return true;
+  return false;
+}
 function detectVoice() {
   const list = window.speechSynthesis?.getVoices() || [];
-  const lc = v => (v.lang || '').toLowerCase();
-  voiceMap['zh-hk'] = list.find(v => lc(v.lang).startsWith('zh-hk') || lc(v.lang).startsWith('yue')) || null;
-  voiceMap['zh-cn'] = list.find(v => lc(v.lang).startsWith('zh-cn') || lc(v.lang).startsWith('cmn')) || null;
-  voiceMap.en = list.find(v => lc(v.lang).startsWith('en')) || null;
-  hasZhVoice = !!(voiceMap['zh-hk'] || voiceMap['zh-cn']);
+  const yue = list.filter(isYueVoice);
+  if (!yue.length) {
+    yueVoice = null;
+    hasYueVoice = false;
+    hasZhVoice = false;
+    return;
+  }
+  const rank = (v) => {
+    const s = ((v.lang || '') + ' ' + (v.name || '')).toLowerCase();
+    let r = 10;
+    if (/sinji|善怡/.test(s)) r += 6;
+    if (/zh[-_]hk/.test(s)) r += 4;
+    if (/yue|cantonese/.test(s)) r += 3;
+    if (v.localService) r += 2;
+    return r;
+  };
+  yue.sort((a, b) => rank(b) - rank(a));
+  yueVoice = yue[0];
+  hasYueVoice = true;
+  hasZhVoice = true;
 }
 function getVoice() {
-  // Priority: zh-HK → zh-CN → en → first available
-  return voiceMap['zh-hk'] || voiceMap['zh-cn'] || voiceMap.en
-      || (window.speechSynthesis?.getVoices()[0] || null);
+  // 只回粵語聲；冇就 null（唔用普通話）
+  if (yueVoice) return yueVoice;
+  detectVoice();
+  return yueVoice;
 }
-// Unified speak: pass { prefix } to read "你揀咗...", pass btnEl to animate the button
+// Unified speak: pass 'choice' for legacy prefix; pass btnEl to animate (legacy)
 function speak(text, btnEl) {
   if (!window.speechSynthesis) return;
+  try { window.speechSynthesis.resume(); } catch (e) {}
   window.speechSynthesis.cancel();
   const msg = (btnEl === 'choice') ? '你揀咗' + text : text;
-  const u = new SpeechSynthesisUtterance(msg);
-  u.lang = voiceMap['zh-hk'] ? 'zh-HK' : voiceMap['zh-cn'] ? 'zh-CN' : 'en';
-  u.rate = 0.85;
+  const u = new SpeechSynthesisUtterance(String(msg));
+  u.lang = 'zh-HK'; // 永遠廣東話 locale
+  u.rate = 0.9;
+  u.pitch = 1.0;
   const v = getVoice();
-  if (v) u.voice = v;
+  if (v) u.voice = v; // 冇粵語 voice 都唔綁普通話
   if (btnEl && btnEl !== 'choice') {
     u.onend = u.onerror = () => {
       if (speakingId === btnEl) {
@@ -1554,22 +1580,26 @@ function speakChoice(text) {
   if (!soundOn) return;
   speak(text, 'choice');
 }
-// F1 UX-TAP-SPEAK: 點整張卡主路徑 = 讀卡面 zh（含 two-tap 第一下）
+// F1 UX-TAP-SPEAK: 點整張卡主路徑 = 讀卡面 zh（廣東話）
 function speakCardLabel(zh) {
   if (!soundOn || !zh) return;
   speak(String(zh));
 }
 /* === UX-TAP-SPEAK === */
+/* === TTS-YUE-LOCK === */
 /* === NO-CARD-SPEAK-ICON · WHO-MULTI-DEFAULT === */
 if (window.speechSynthesis) {
-  window.speechSynthesis.onvoiceschanged = () => {
-    detectVoice();
-    renderAll();
-  };
+  window.speechSynthesis.onvoiceschanged = () => { detectVoice(); };
   window.speechSynthesis.getVoices();
-  setTimeout(detectVoice, 500);
+  setTimeout(detectVoice, 300);
+  setTimeout(detectVoice, 1200);
+  // iOS / 課室：首次觸控 unlock TTS
+  const unlockYue = () => {
+    try { window.speechSynthesis.resume(); } catch (e) {}
+    detectVoice();
+  };
+  document.addEventListener('pointerdown', unlockYue, { once: true, passive: true });
 }
-
 // ── Sound ─────────────────────────────────────────────────────────────────
 let _audioCtx = null;
 function getAudioCtx() {
