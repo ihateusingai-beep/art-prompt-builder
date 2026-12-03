@@ -34,6 +34,8 @@
       backdrop-filter: blur(10px);
     }
     .speak-btn {
+      /* NO-CARD-SPEAK-ICON: cards no longer mount 🔊 */
+      display: none !important;
       position: absolute;
       top: 6px;
       right: 6px;
@@ -42,7 +44,6 @@
       background: rgba(255,255,255,0.9);
       border: 2px solid #fde68a;
       border-radius: 50%;
-      display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
@@ -1356,7 +1357,12 @@ const springFestivalData = {
     { id:'traditional', zh:'傳統年畫', zhCn:'传统年画', en:'traditional Chinese New Year nianhua poster style', zhLong:'傳統中國年畫海報風格', zhCnLong:'传统中国年画海报风格', img:'img/spring-festival/style-traditional.jpg' },
     { id:'modern', zh:'現代插畫', zhCn:'现代插画', en:'modern festive illustration, clean bright colors', zhLong:'現代節慶插畫，乾淨明亮用色', zhCnLong:'现代节庆插画，干净明亮用色', img:'img/spring-festival/style-modern.jpg' },
     { id:'lanternart', zh:'花燈風', zhCn:'花灯风', en:'glowing lantern festival art, warm red gold light', zhLong:'花燈節藝術，暖紅金光', zhCnLong:'花灯节艺术，暖红金光', img:'img/spring-festival/style-lanternart.jpg' },
-    { id:'kidsbook', zh:'兒童圖畫書', zhCn:'儿童图画书', en:'children picture book style, soft and clear', zhLong:'兒童圖畫書風格，柔和清楚', zhCnLong:'儿童图画书风格，柔和清楚', img:'img/spring-festival/style-kidsbook.jpg' }
+    { id:'kidsbook', zh:'兒童圖畫書', zhCn:'儿童图画书', en:'children picture book style, soft and clear', zhLong:'兒童圖畫書風格，柔和清楚', zhCnLong:'儿童图画书风格，柔和清楚', img:'img/spring-festival/style-kidsbook.jpg' },
+    // MARKER: NY-STYLE-S1-MEDIAL
+    { id:'simple', zh:'簡筆畫', zhCn:'简笔画', en:'simple kids line drawing, thick outlines, minimal detail, clear shapes', zhLong:'小朋友簡筆畫，粗線條，細節少，形狀清楚', zhCnLong:'小朋友简笔画，粗线条，细节少，形状清楚', img:'img/spring-festival/style-simple.jpg' },
+    { id:'clay', zh:'黏土風', zhCn:'粘土风', en:'soft claymation style, chunky rounded cute clay shapes', zhLong:'軟黏土定格風，圓潤立體可愛形狀', zhCnLong:'软粘土定格风，圆润立体可爱形状', img:'img/spring-festival/style-clay.jpg' },
+    { id:'pastel', zh:'粉彩筆', zhCn:'粉彩笔', en:'oil pastel kids art, soft colorful crayon strokes', zhLong:'兒童油粉彩，柔和彩色筆觸', zhCnLong:'儿童油粉彩，柔和彩色笔触', img:'img/spring-festival/style-pastel.jpg' },
+    { id:'sticker', zh:'貼紙風', zhCn:'贴纸风', en:'cute sticker sheet art, bold flat shapes, clean edges', zhLong:'可愛貼紙風，粗邊平面形狀', zhCnLong:'可爱贴纸风，粗边平面形状', img:'img/spring-festival/style-sticker.jpg' }
   ],
   color: [
     { id:'red', zh:'紅色（紅包）', zhCn:'红色（红包）', en:'bright festive Chinese red, lucky envelope red', css:'linear-gradient(135deg,#dc2626,#fbbf24)' },
@@ -1479,16 +1485,17 @@ const PIN_KEY = 'midautumn_pin';
 let step = 1;
 const total = 5;
 let tab = 'zh';
-const MULTI_KEYS = { act: true, color: true }; // who via whoMultiEnabled
+const MULTI_KEYS = { act: true, color: true }; // who via whoMultiEnabled（預設開）
 const MULTI_MAX = 2;
 const TEXT_SCALE_KEY = 'midautumn_text_scale';
 const WHO_MULTI_KEY = 'midautumn_who_multi';
 const TEXT_SCALE_LABELS = ['標準', '大字', '超大'];
-let sel = { who: null, act: [], style: null, color: [] };
+let sel = { who: [], act: [], style: null, color: [] }; // who 預設 multi 陣列
 let generated = false;
 let textScale = 0; // 0 standard, 1 big, 2 board
 let bigMode = false; // derived: textScale >= 1 (auto-advance on single-select)
-let whoMultiEnabled = false;
+// WHO-MULTI-DEFAULT: 主角預設可多選（最多2）；工具列黃掣仍可關
+let whoMultiEnabled = true;
 let soundOn = true;
 let speakingId = null;
 let hasZhVoice = false;
@@ -1546,6 +1553,7 @@ function speakCardLabel(zh) {
   speak(String(zh));
 }
 /* === UX-TAP-SPEAK === */
+/* === NO-CARD-SPEAK-ICON · WHO-MULTI-DEFAULT === */
 if (window.speechSynthesis) {
   window.speechSynthesis.onvoiceschanged = () => {
     detectVoice();
@@ -1666,8 +1674,8 @@ function updateMultiHints() {
   }
   if (whoGuide) {
     whoGuide.innerHTML = whoMultiEnabled
-      ? '<i class="fa-solid fa-layer-group text-yellow-500 mr-1"></i>多選模式：可揀 <b>1 至 2</b> 個主角（再撳取消）'
-      : '<i class="fa-solid fa-hand-pointer text-orange-400 mr-1"></i>撳卡揀，再撳同一張卡確認 ✅';
+      ? '<i class="fa-solid fa-layer-group text-yellow-500 mr-1"></i>可揀 <b>1 至 2</b> 個主角（再撳取消）· 撳卡即聽'
+      : '<i class="fa-solid fa-hand-pointer text-orange-400 mr-1"></i>撳卡即揀 · 即聽';
   }
   const wbtn = document.getElementById('whoMultiBtn');
   if (wbtn) {
@@ -1679,13 +1687,9 @@ function updateMultiHints() {
 function renderCard(item, key) {
   const isActive = isItemSelected(key, item.id);
   const isConfirming = !bigMode && pendingKey === key && pendingId === item.id;
-  const voiceClass = !hasZhVoice ? 'no-voice' : '';
-  const voiceTitle = !hasZhVoice ? '此裝置無粵語語音' : '朗讀';
-  const voiceIcon = !hasZhVoice ? 'fa-solid fa-volume-xmark' : 'fa-solid fa-volume-high';
   const cardClass = isConfirming ? 'confirming' : isActive ? 'active' : '';
   const flashClass = isConfirming ? 'just-picked' : '';
-  // Escape single quotes in zh for inline onclick
-  const zhSafe = String(item.zh).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+  // NO-CARD-SPEAK-ICON: 唔再 render 卡角 🔊；點整卡 → pick → speakCardLabel
 
   // Color cards: use CSS gradient, no image
   if (key === 'color') {
@@ -1694,11 +1698,8 @@ function renderCard(item, key) {
       <div class="card worksheet-card rounded-3xl text-center relative ${cardClass} ${flashClass}"
            style="background:${css};background-size:cover;min-height:calc(var(--card-img-max) + 3.2rem)"
            tabindex="0" onkeydown="onCardKey(event,'${key}','${item.id}')">
-        <button class="speak-btn ${voiceClass}" onclick="event.stopPropagation();speak('${zhSafe}', this)" title="${voiceTitle}">
-          <i class="${voiceIcon}"></i>
-        </button>
         <div class="card-hit" onclick="pick('${key}','${item.id}')">
-          <span class="card-text font-extrabold" style="text-shadow:0 1px 4px rgba(0,0,0,.55);color:white;margin-top:1.75rem">${item.zh}</span>
+          <span class="card-text font-extrabold" style="text-shadow:0 1px 4px rgba(0,0,0,.55);color:white;margin-top:0.5rem">${item.zh}</span>
         </div>
         <div class="confirm-badge"><i class="fa-solid fa-check"></i></div>
       </div>`;
@@ -1709,10 +1710,7 @@ function renderCard(item, key) {
   return `
     <div class="card worksheet-card rounded-3xl text-center relative ${cardClass} ${flashClass}"
          tabindex="0" onkeydown="onCardKey(event,'${key}','${item.id}')">
-      <button class="speak-btn ${voiceClass}" onclick="event.stopPropagation();speak('${zhSafe}', this)" title="${voiceTitle}">
-        <i class="${voiceIcon}"></i>
-      </button>
-      <button type="button" class="card-hit bg-transparent border-0 p-0 cursor-pointer" onclick="pick('${key}','${item.id}')">
+      <button type="button" class="card-hit bg-transparent border-0 p-0 cursor-pointer" onclick="pick('${key}','${item.id}')" aria-label="${String(item.zh).replace(/"/g, '&quot;')}">
         <img class="${mediaClass}" src="${item.img}" alt="${item.zh}" loading="lazy">
         <span class="card-text font-extrabold">${item.zh}</span>
       </button>
@@ -2280,8 +2278,10 @@ function loadBoardUxPrefs() {
     applyTextScale(Number.isFinite(ts) ? ts : 0, {persist:false, rerender:false});
   } catch { applyTextScale(0, {persist:false, rerender:false}); }
   try {
-    setWhoMulti(localStorage.getItem(WHO_MULTI_KEY) === '1', {persist:false, rerender:false});
-  } catch {}
+    // WHO-MULTI-DEFAULT: 預設開；只有明確存 '0' 先關
+    const raw = localStorage.getItem(WHO_MULTI_KEY);
+    setWhoMulti(raw === null ? true : raw === '1', {persist:false, rerender:false});
+  } catch { setWhoMulti(true, {persist:false, rerender:false}); }
 }
 
 function onBoardKeydown(e) {
